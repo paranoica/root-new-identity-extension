@@ -1,0 +1,25 @@
+{
+    "manifest_version": 3,
+    "name": "New identity - reset cookies on this site",
+    "version": "1.0.0",
+    "description": "Deletes all data from the current website: cookies, storage, service workers, cache and website settings.",
+    "permissions": [
+        "tabs",
+        "activeTab",
+        "cookies",
+        "browsingData",
+        "history",
+        "webNavigation",
+        "scripting"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "action": {
+        "default_title": "Reset cookies on this site",
+        "default_popup": "popup/popup.html"
+    },
+    "background": {
+        "service_worker": "background.js"
+    }
+}

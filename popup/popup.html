@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>New identity</title>
+        <style>
+            body {
+                font-family: system-ui, sans-serif;
+                margin: 12px;
+                min-width: 320px;
+            }
+
+            h1 {
+                font-size: 16px;
+                margin: 0 0 8px 0;
+            }
+
+            .domain {
+                font-weight: 600;
+                margin-bottom: 8px;
+            }
+
+            label {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin: 6px 0;
+            }
+
+            button {
+                padding: 8px 12px;
+                border: 0;
+                background: #0b66ff;
+                color: #fff;
+                border-radius: 6px;
+                cursor: pointer;
+            }
+
+            button:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+
+            .muted {
+                color: #666;
+                font-size: 12px;
+            }
+
+            .result {
+                margin-top: 10px;
+                font-size: 12px;
+                white-space: pre-line;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>New identity - reset cookies on this site</h1>
+        <div class="domain" id="domain">Domain definition…</div>
+
+        <label>
+            <input type="checkbox" id="includeThirdParty" />
+            Clear third-party domains from this tab
+        </label>
+
+        <label>
+            <input type="checkbox" id="removeHistory" />
+            Delete browsing history for this domain
+        </label>
+
+        <label>
+            <input type="checkbox" id="reloadAfter" checked />
+            Reload the tab after clearing
+        </label>
+
+        <label class="muted">
+            <input type="checkbox" id="clearHttpCache" />
+            Also clear HTTP cache (globally)
+        </label>
+
+        <div style="margin:10px 0;">
+            <button id="run">Create new identity</button>
+        </div>
+
+        <div class="result" id="result"></div>
+        <script src="popup.js"></script>
+    </body>
+</html>
